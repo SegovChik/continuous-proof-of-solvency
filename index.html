@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Continuous Proof of Solvency — a briefing for assurance professionals</title>
+<meta name="description" content="Machine-verifiable evidence that a trading venue's books are right — every few seconds, not once a month. A plain-language briefing.">
+<style>
+  :root {
+    --ink: #1a2233;
+    --muted: #5a6478;
+    --accent: #0b5fff;
+    --accent-dark: #0847bd;
+    --rule: #e3e7ef;
+    --bg: #ffffff;
+    --panel: #f6f8fb;
+    --good: #0a7d4f;
+    --warn: #9a6700;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { font-size: 16px; }
+  body {
+    font-family: "Georgia", "Times New Roman", serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.55;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 0 24px; }
+  header {
+    border-bottom: 3px solid var(--ink);
+    padding: 40px 0 28px;
+  }
+  .kicker {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  h1 {
+    font-size: 2.1rem;
+    line-height: 1.15;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .standfirst {
+    font-size: 1.12rem;
+    color: var(--muted);
+    max-width: 620px;
+  }
+  main { padding: 8px 0 24px; }
+  section { margin: 34px 0; }
+  h2 {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink);
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+  }
+  p { margin-bottom: 12px; }
+  p:last-child { margin-bottom: 0; }
+  strong { font-weight: 700; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 640px) { .cols { grid-template-columns: 1fr; } }
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 18px 20px;
+  }
+  .panel h3 {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+  }
+  .steps { counter-reset: step; list-style: none; }
+  .steps li {
+    counter-increment: step;
+    position: relative;
+    padding: 0 0 18px 52px;
+  }
+  .steps li:last-child { padding-bottom: 0; }
+  .steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0; top: 2px;
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #fff;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .steps h3 {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 1rem;
+    margin-bottom: 4px;
+  }
+  .honest {
+    border-left: 4px solid var(--warn);
+    background: #fdf8ee;
+    border-radius: 0 8px 8px 0;
+    padding: 18px 22px;
+  }
+  .honest h2 { border: none; margin-bottom: 10px; padding-bottom: 0; color: var(--warn); }
+  .honest ul { margin: 8px 0 8px 20px; }
+  .honest li { margin-bottom: 6px; }
+  .live {
+    border-left: 4px solid var(--good);
+    background: #eefaf3;
+    border-radius: 0 8px 8px 0;
+    padding: 18px 22px;
+  }
+  .live h2 { border: none; margin-bottom: 10px; padding-bottom: 0; color: var(--good); }
+  .live a { color: var(--accent-dark); }
+  ul.plain { margin-left: 20px; }
+  ul.plain li { margin-bottom: 8px; }
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  .ask {
+    background: var(--ink);
+    color: #fff;
+    border-radius: 8px;
+    padding: 24px 26px;
+  }
+  .ask h2 { color: #fff; border-color: rgba(255,255,255,0.25); }
+  .ask p { color: #d9deea; }
+  .ask strong { color: #fff; }
+  footer {
+    border-top: 1px solid var(--rule);
+    padding: 20px 0 48px;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .mono { font-family: "SF Mono", "Consolas", monospace; font-size: 0.85em; word-break: break-all; }
+  @media print {
+    body { font-size: 12px; }
+    header { padding: 10px 0 14px; }
+    section { margin: 18px 0; }
+    .ask { background: #fff; color: var(--ink); border: 2px solid var(--ink); }
+    .ask p { color: var(--muted); }
+    .ask strong, .ask h2 { color: var(--ink); }
+    a { color: var(--ink); }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="kicker">Briefing &middot; Digital-asset assurance</div>
+    <h1>Continuous Proof of Solvency</h1>
+    <p class="standfirst">Machine-verifiable evidence that a trading venue&rsquo;s books are right &mdash; produced every few seconds, checkable by anyone, running live in production today. No cryptography background needed to read this page.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <h2>The problem, in one paragraph</h2>
+    <p>When a crypto exchange or stablecoin issuer fails, it is almost never because the assets were fake &mdash; it is because the <strong>internal ledger of customer balances</strong> said things that were not true, and nobody outside the company could check. FTX is the canonical case. The industry&rsquo;s responses so far are periodic: monthly reserve attestations, and &ldquo;proof of reserves&rdquo; snapshots. Both are photographs of a single moment. Between photographs, anything can happen &mdash; and has: in 2022 one exchange moved <strong>$400m of reserves to another exchange right after its snapshot date</strong>, which then appeared in the second exchange&rsquo;s snapshot too. Regulators know this: the PCAOB has warned that proof-of-reserves reports &ldquo;provide no meaningful assurance,&rdquo; largely because they ignore the liability side.</p>
+  </section>
+
+  <section>
+    <h2>What we built</h2>
+    <ol class="steps">
+      <li>
+        <h3>Every batch of bookkeeping produces a mathematical certificate</h3>
+        <p>Our trading venue processes activity in small blocks (every few seconds). For each block, the system produces a short certificate &mdash; think of it as a <strong>tamper-proof receipt for the bookkeeping itself</strong>. The mathematics guarantee the certificate could only have been produced if every entry in the block followed the accounting rules: no balance created from nothing, every trade balanced, totals correct. This technique is called a zero-knowledge proof; the name matters less than the property: <strong>it cannot be forged, and checking it takes milliseconds</strong>.</p>
+      </li>
+      <li>
+        <h3>An independent referee checks every certificate before the books advance</h3>
+        <p>Each certificate is verified by a small program on a public blockchain (Solana) that we do not control after deployment. If a certificate is missing or wrong, the books cannot move forward and customer money cannot leave custody. The referee also enforces one standing rule: <strong>assets held must always cover customer balances owed</strong>.</p>
+      </li>
+      <li>
+        <h3>Anyone can audit the trail &mdash; without seeing customer data</h3>
+        <p>The full chain of certificates is public and permanent. An examiner, a regulator, or a customer can independently confirm that every block since day one followed the rules. The certificates reveal <strong>no personal data and no individual balances</strong> &mdash; only that the rules were obeyed and what the totals are.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="live">
+    <h2>This is live, not a concept</h2>
+    <p>The system described above runs in production on Solana mainnet, proving and settling real trading activity block by block. The referee program and its full history are publicly inspectable: <a href="https://solscan.io/account/ttaiNybR4ncnBFsBCQKdVus8BNHepErToRp5cuULduL" rel="noopener">on-chain verifier on Solscan</a> <span class="mono">(ttaiNybR&hellip;ULduL)</span>. The venue itself: <a href="https://dex.truefinance.ai" rel="noopener">dex.truefinance.ai</a>.</p>
+  </section>
+
+  <section>
+    <h2>Why this matters for assurance work</h2>
+    <div class="cols">
+      <div class="panel">
+        <h3>Evidence collection becomes verification</h3>
+        <p>Instead of extracting ledgers, sampling transactions and reconciling by hand, an examiner checks certificates that are mathematically incapable of covering up a rule violation. Hours shift from gathering to concluding.</p>
+      </div>
+      <div class="panel">
+        <h3>Continuous, not monthly</h3>
+        <p>The US GENIUS Act (2025) now requires stablecoin issuers to publish monthly examined reserve reports; Dubai&rsquo;s VARA requires daily reconciliation from custodians. A per-block trail turns those cadences from a scramble into an export.</p>
+      </div>
+      <div class="panel">
+        <h3>No snapshot to game</h3>
+        <p>There is no photograph date to window-dress. The solvency condition is checked on every block, so borrowing assets for the day of the report &mdash; the classic proof-of-reserves trick &mdash; is structurally impossible.</p>
+      </div>
+      <div class="panel">
+        <h3>Privacy-preserving by construction</h3>
+        <p>The certificates prove the rules were followed without exposing customer identities or balances &mdash; easing the data-protection problems that come with handing full ledgers to third parties.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="honest">
+    <h2>What this does <em>not</em> do</h2>
+    <p>Credibility requires stating the limits plainly. The certificates bind only what is <strong>recorded in the proven ledger and visible on-chain</strong>. They do not, by themselves, cover:</p>
+    <ul>
+      <li><strong>Off-ledger liabilities</strong> &mdash; bank loans, legal claims, side agreements kept outside the system;</li>
+      <li><strong>Off-chain assets</strong> &mdash; fiat balances at banks, treasury bills at custodians (these still need confirmations);</li>
+      <li><strong>Ownership questions</strong> &mdash; controlling a key is not the same as owning the asset free of encumbrances.</li>
+    </ul>
+    <p>For exactly these reasons, this is <strong>evidence for an examination, not a replacement for one</strong>. The professional opinion of a registered accounting firm remains the compliance artifact &mdash; under the GENIUS Act, by statute. Our thesis is that examinations built on continuous mathematical evidence are faster to perform, harder to deceive, and easier to defend.</p>
+  </section>
+
+  <section>
+    <h2>Who needs this</h2>
+    <ul class="plain">
+      <li><strong>Stablecoin issuers</strong> facing monthly examined reserve reports with CEO/CFO certification under the GENIUS Act;</li>
+      <li><strong>Licensed custodians</strong> under regimes that mandate frequent reconciliation (Dubai VARA: daily; EU MiCA: accurate client records at any point in time);</li>
+      <li><strong>Trading venues</strong> that want customer trust grounded in something stronger than a monthly snapshot.</li>
+    </ul>
+  </section>
+
+  <section class="ask">
+    <h2>The ask</h2>
+    <p>We are researching how continuous cryptographic evidence fits into real-world attestation and examination practice &mdash; before building anything further. We would value <strong>45 minutes with practitioners in digital-asset assurance</strong> to pressure-test one question: <strong>if a client&rsquo;s system produced this evidence, would it change your procedures, your hours, or your confidence &mdash; or not?</strong> Nothing confidential, no sales pitch; a demonstration on our live system if useful.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    Prepared by the team behind <a href="https://dex.truefinance.ai" rel="noopener">dex.truefinance.ai</a> &mdash; a trading venue whose ledger has been continuously proven on Solana mainnet since launch. &middot; 2026
+  </div>
+</footer>
+</body>
+</html>
